@@ -1,0 +1,43 @@
+﻿@model Match
+
+@{
+    ViewData["Title"] = "Live Score";
+}
+
+<div class="match-container" style="text-align: center; margin-top: 50px; font-family: sans-serif;">
+    <h1>Live Матч</h1>
+
+    <!-- Берем Name и Slug из связанной таблицы Team! -->
+    <h2>
+        <a href="/team/@Model.HomeTeam.Slug" style="text-decoration: none; color: inherit;">
+            @Model.HomeTeam.Name
+        </a>
+        vs
+        <a href="/team/@Model.AwayTeam.Slug" style="text-decoration: none; color: inherit;">
+            @Model.AwayTeam.Name
+        </a>
+    </h2>
+
+    <div style="font-size: 4rem; font-weight: bold; margin: 20px 0;">
+        <span id="home-score">@Model.HomeScore</span> : <span id="away-score">@Model.AwayScore</span>
+    </div>
+
+    <p style="color: gray;">Обновляется в реальном времени через SignalR</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+
+<script>
+    const connection = new signalR.HubConnectionBuilder()
+    .withUrl("/score")
+    .build();
+
+    connection.on("ReceiveScoreUpdate", function (data) {
+    document.getElementById("home-score").innerText = data.homeScore;
+    document.getElementById("away-score").innerText = data.awayScore;
+    });
+
+    connection.start()
+    .then(() => console.log("SignalR подключен"))
+    .catch(err => console.error("Ошибка:", err));
+</script>

@@ -1,0 +1,45 @@
+﻿@model Team
+
+@{
+    ViewData["Title"] = "Редактировать: " + Model.Name;
+}
+
+<div style="max-width: 600px; margin: 50px auto; font-family: sans-serif;">
+    <h1>✏️ Редактировать команду</h1>
+
+    <form action="/team/edit" method="post">
+        @Html.AntiForgeryToken() <!-- Добавляем токен -->
+        <input type="hidden" asp-for="Id" />
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="Name" style="display: block; font-weight: bold;">Название команды</label>
+            <input asp-for="Name" style="width: 100%; padding: 8px; box-sizing: border-box;" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="Slug" style="display: block; font-weight: bold;">URL (slug)</label>
+            <input asp-for="Slug" style="width: 100%; padding: 8px; box-sizing: border-box;" />
+            <small style="color: gray;">⚠️ Изменение slug изменит адрес страницы!</small>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="City" style="display: block; font-weight: bold;">Город</label>
+            <input asp-for="City" style="width: 100%; padding: 8px; box-sizing: border-box;" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="Stadium" style="display: block; font-weight: bold;">Стадион</label>
+            <input asp-for="Stadium" style="width: 100%; padding: 8px; box-sizing: border-box;" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="Description" style="display: block; font-weight: bold;">Описание</label>
+            <textarea asp-for="Description" rows="4" style="width: 100%; padding: 8px; box-sizing: border-box;"></textarea>
+        </div>
+
+        <button type="submit" style="padding: 12px 24px; background: #28a745; color: white; border: none; cursor: pointer; font-size: 16px;">
+            💾 Сохранить и сбросить кэш
+        </button>
+        <a href="/team/@Model.Slug" style="margin-left: 10px; color: #007bff;">Отмена</a>
+    </form>
+</div>
